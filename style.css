@@ -1,0 +1,268 @@
+/*
+    Estilos para un jardín de flores neón interactivo.
+    - Fondo oscuro con estrellas animadas.
+    - 3 flores con tallos y pasto.
+    - Efectos de brillo, hover y click.
+    - Diseño adaptable (responsive) para PC y móviles.
+*/
+
+:root {
+    /* Variables de color generales */
+    --color-amarillo-brillante: #FFD700;
+    --color-amarillo-suave: #FFEC8B;
+    --color-amarillo-palido: #FFFACD;
+    --color-naranja-oscuro: #A0522D;
+    --color-naranja-brillante: #FF8C00;
+    --color-rojo-marron: #8B0000;
+    --color-verde-neón: #1A9E52;
+    --color-fondo-oscuro: #0a0a1a;
+}
+
+body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--color-fondo-oscuro) 0%, #000000 100%);
+    overflow: hidden;
+    font-family: 'Arial', sans-serif;
+    position: relative;
+    color: #e0e0e0;
+}
+
+.container {
+    text-align: center;
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: 5vh;
+}
+
+/* Campo de estrellas en el fondo */
+.star-field {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    opacity: 0;
+    animation: twinkle var(--duration) linear infinite alternate, 
+               fall var(--fall-duration) linear infinite;
+    filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.8));
+}
+
+/* Jardín de flores */
+.garden-bed {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    width: 90%;
+    max-width: 800px;
+    min-height: 50vh;
+    position: relative;
+    z-index: 10;
+    margin-bottom: -15vh;
+}
+
+.flower-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.flower {
+    width: var(--flower-size);
+    height: var(--flower-size);
+    position: relative;
+    transition: transform 0.5s ease-in-out, filter 0.5s ease-in-out;
+    filter: drop-shadow(0 0 20px var(--petal-glow-initial, rgba(255, 255, 0, 0.7))) 
+            drop-shadow(0 0 40px rgba(255,255,0,0.4));
+    z-index: 15;
+}
+
+.petal {
+    position: absolute;
+    width: var(--petal-width);
+    height: var(--petal-height);
+    background: radial-gradient(circle at 50% 100%, 
+                var(--petal-color-end) 0%, 
+                var(--petal-color-mid) 60%, 
+                var(--petal-color-start) 100%);
+    border-radius: 50% / 60% 60% 40% 40%;
+    top: 50%;
+    left: 50%;
+    transform-origin: 50% 100%;
+    transform: translate(-50%, -100%) rotate(var(--rotation)) scaleY(0.6) translateY(var(--offset));
+    box-shadow: 0 0 3px var(--petal-glow);
+    transition: all 0.5s ease-in-out;
+    z-index: var(--z-index);
+}
+
+.flower-center {
+    width: var(--center-size);
+    height: var(--center-size);
+    background: radial-gradient(circle at center, 
+                var(--center-color-start) 0%, 
+                var(--center-color-end) 90%);
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 20;
+    box-shadow: 0 0 12px var(--center-glow), 
+                inset 0 0 18px rgba(0, 0, 0, 0.8),
+                inset 0 0 10px rgba(255, 255, 255, 0.4);
+    transition: box-shadow 0.5s ease-in-out;
+}
+
+.stem {
+    position: relative;
+    width: 8px;
+    height: var(--stem-height);
+    background: linear-gradient(to top, #0f4c2e, var(--color-verde-neón), var(--color-verde-neón));
+    box-shadow: 0 0 8px rgba(26, 158, 82, 0.8);
+    border-radius: 4px;
+    margin-top: -10px;
+    z-index: 5;
+}
+
+/* Efectos de hover y click */
+.flower-wrapper:hover .flower {
+    transform: translateY(-15px) rotate(10deg);
+    filter: drop-shadow(0 0 30px #ffee58) drop-shadow(0 0 60px #ffc107);
+}
+
+.flower-wrapper.clicked .flower {
+    animation: flower-spin 2s linear infinite, flower-pulse 1s infinite alternate;
+}
+
+.flower-wrapper.clicked .flower-center {
+    animation: center-pulse 1s infinite alternate;
+    box-shadow: 0 0 35px var(--center-glow-clicked), 
+                inset 0 0 25px rgba(255, 255, 255, 0.9);
+}
+
+.flower-wrapper.clicked .petal {
+    background: radial-gradient(circle at 50% 100%, 
+                var(--clicked-petal-color-end) 0%, 
+                var(--clicked-petal-color-mid) 60%, 
+                var(--clicked-petal-color-start) 100%);
+    box-shadow: 0 0 25px var(--petal-glow-clicked), 0 0 50px var(--petal-glow-clicked);
+    animation: petal-glow 1s infinite alternate;
+    transform: translate(-50%, -100%) rotate(var(--rotation)) scaleY(1.1) translateY(var(--offset));
+}
+
+/* Pasto y sus animaciones */
+.grass-container {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 15vh;
+    background: linear-gradient(to top, #134226, #1f6e3c);
+    border-top: 5px solid #00ff00;
+    box-shadow: inset 0 10px 20px rgba(0, 255, 0, 0.2), 0 -5px 15px rgba(0, 255, 0, 0.5);
+    z-index: 1;
+}
+
+.blade {
+    position: absolute;
+    width: 10px;
+    height: 10vh;
+    background: linear-gradient(to top, #1a9e52, #39b36a);
+    box-shadow: 0 0 5px rgba(26, 158, 82, 0.5);
+    bottom: 0;
+    transform-origin: bottom center;
+    animation: sway 5s infinite ease-in-out;
+}
+
+/* Partículas de la flor */
+.particle {
+    position: absolute;
+    width: var(--particle-size);
+    height: var(--particle-size);
+    background: radial-gradient(circle, var(--particle-color-start, rgba(255, 255, 0, 1)) 0%, var(--particle-color-end, rgba(255, 165, 0, 0.8)) 70%, rgba(255, 255, 255, 0) 100%);
+    border-radius: 50%;
+    opacity: 0;
+    animation: particle-fly 3s forwards ease-out;
+    pointer-events: none;
+    z-index: 30;
+}
+
+/* Keyframes de animaciones */
+@keyframes twinkle {
+    0%, 100% { opacity: 0; transform: scale(0.5); }
+    50% { opacity: 1; transform: scale(1); }
+}
+@keyframes fall {
+    from { transform: translateY(0) translateX(0); }
+    to { transform: translateY(100vh) translateX(var(--star-drift)); }
+}
+@keyframes flower-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+@keyframes flower-pulse {
+    from { filter: drop-shadow(0 0 25px var(--petal-glow-clicked)); }
+    to { filter: drop-shadow(0 0 30px var(--petal-glow-clicked)); }
+}
+@keyframes center-pulse {
+    from { transform: translate(-50%, -50%) scale(1); }
+    to { transform: translate(-50%, -50%) scale(1.05); }
+}
+@keyframes petal-glow {
+    from { opacity: 0.9; }
+    to { opacity: 1; }
+}
+@keyframes sway {
+    0%, 100% { transform: rotate(2deg); }
+    50% { transform: rotate(-2deg); }
+}
+@keyframes particle-fly {
+    0% { transform: translate(0, 0) scale(0.5); opacity: 0; }
+    10% { opacity: 1; transform: translate(var(--x-start), var(--y-start)) scale(1); }
+    100% { transform: translate(var(--x-end), var(--y-end)) scale(0.2); opacity: 0; }
+}
+
+/* Media Queries para móviles */
+@media (max-width: 600px) {
+    .garden-bed {
+        min-height: 40vh;
+        margin-bottom: -10vh;
+    }
+    .flower {
+        width: var(--flower-size-mobile);
+        height: var(--flower-size-mobile);
+    }
+    .petal {
+        width: var(--petal-width-mobile);
+        height: var(--petal-height-mobile);
+    }
+    .flower-center {
+        width: var(--center-size-mobile);
+        height: var(--center-size-mobile);
+    }
+    .grass-container {
+        height: 10vh;
+    }
+    .blade {
+        height: 7vh;
+    }
+}
